@@ -244,7 +244,7 @@
       }
     ],
     "personalProfile": {
-      "enabled": true,
+      "enabled": false,
       "eyebrow": "// Personal Details",
       "title": "Personal Profile",
       "subtitle": "Essential bio-data, physical details, and background.",
@@ -819,33 +819,33 @@
         "results": [
           {
             "subject": "Trade Theory (Electronics)",
-            "grade": "In Progress",
-            "tone": "pending"
+            "grade": "Passed",
+            "tone": "success"
           },
           {
             "subject": "Trade Practical (Electronics)",
-            "grade": "In Progress",
-            "tone": "pending"
+            "grade": "Passed",
+            "tone": "success"
           },
           {
             "subject": "Technical Drawing",
-            "grade": "In Progress",
-            "tone": "pending"
+            "grade": "Passed",
+            "tone": "cyan"
           },
           {
             "subject": "Communication Skills",
-            "grade": "In Progress",
-            "tone": "pending"
+            "grade": "Passed",
+            "tone": "success"
           },
           {
             "subject": "Engineering Science",
-            "grade": "In Progress",
-            "tone": "pending"
+            "grade": "Passed",
+            "tone": "success"
           },
           {
             "subject": "Engineering Mathematics",
-            "grade": "In Progress",
-            "tone": "pending"
+            "grade": "Passed",
+            "tone": "success"
           }
         ]
       },
@@ -936,20 +936,16 @@
         "badge": "2026",
         "badgeTone": "cyan",
         "title": "G.C.E. Ordinary Level",
-        "institution": "ussapitiya bla bla",
-        "summary": "Passed the national Ordinary Level examination — click to inspect subject results.",
+        "institution": "KG / MW / Manadi School Aranayaka ",
+        "summary": "Currently preparing for my second attempt at the G.C.E. O/L examinations, focusing on improving my English results.",
         "results": [
           {
             "subject": "English",
             "grade": "Waiting...",
             "tone": "pending"
-          },
-          {
-            "subject": "ICT",
-            "grade": "Waiting...",
-            "tone": "pending"
           }
-        ]
+        ],
+        "meta": "60257300"
       }
     ]
   },
