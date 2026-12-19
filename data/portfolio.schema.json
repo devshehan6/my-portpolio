@@ -76,6 +76,7 @@
       "type": "object",
       "required": ["greeting", "name", "roles", "summary"],
       "properties": {
+        "enabled": { "type": "boolean" },
         "badge": { "type": "string" },
         "badgeActive": { "type": "boolean" },
         "greeting": { "type": "string" },
@@ -146,16 +147,25 @@
             }
           }
         },
-        "highlights": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["metric", "title", "subtitle"],
-            "properties": {
-              "metric": { "type": "string" },
-              "title": { "type": "string" },
-              "subtitle": { "type": "string" },
-              "tone": { "type": "string" }
+        "personalProfile": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "eyebrow": { "type": "string" },
+            "title": { "type": "string" },
+            "subtitle": { "type": "string" },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["label", "value"],
+                "properties": {
+                  "label": { "type": "string" },
+                  "value": { "type": "string" },
+                  "icon": { "type": "string" },
+                  "tone": { "type": "string" }
+                }
+              }
             }
           }
         }
@@ -170,6 +180,7 @@
         "title": { "type": "string" },
         "subtitle": { "type": "string" },
         "enableSearch": { "type": "boolean" },
+        "pageSize": { "type": "integer", "minimum": 1 },
         "categories": {
           "type": "array",
           "items": {

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Admin | Profile &amp; JSON Manager</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#060910" />
+  <link id="site-favicon" rel="icon" href="images/profile/icon.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="site-header scrolled admin-header">
+    <div class="container admin-header-inner">
+      <div class="admin-brand">
+        <a href="index.html" class="brand" aria-label="Back to Portfolio">
+          <div class="brand-avatar-wrap">
+            <img id="admin-brand-logo" src="images/profile/icon.jpg" alt="Profile avatar" width="40" height="40" />
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Portfolio Admin</span>
+            <span class="brand-sub" id="admin-status-badge">LOADING...</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="admin-toolbar">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-open-file" title="Open local data/portfolio.json file for direct saving">
+          <i data-lucide="folder-open"></i>
+          <span>Open JSON</span>
+        </button>
+        <input type="file" id="fallback-file-input" accept="application/json,.json" hidden />
+
+        <button type="button" class="btn btn-primary btn-sm" id="btn-save-file" title="Save directly to portfolio.json (or download)">
+          <i data-lucide="save"></i>
+          <span>Save JSON</span>
+        </button>
+
+        <button type="button" class="btn btn-outline btn-sm" id="btn-github-push" title="Commit updated portfolio.json directly to GitHub">
+          <i data-lucide="github"></i>
+          <span>Push to GitHub</span>
+        </button>
+
+        <button type="button" class="btn btn-outline btn-sm" id="btn-preview" title="Preview unsaved changes on the live site">
+          <i data-lucide="eye"></i>
+          <span>Preview</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-download" title="Download portfolio.json">
+          <i data-lucide="download"></i>
+        </button>
+
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-copy" title="Copy JSON to clipboard">
+          <i data-lucide="copy"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <div class="admin-tablist" role="tablist" aria-label="Admin sections">
+      <button type="button" role="tab" id="tab-visibility" aria-selected="true" class="admin-tab">Visibility</button>
+      <button type="button" role="tab" id="tab-profile" aria-selected="false" class="admin-tab">Profile &amp; Hero</button>
+      <button type="button" role="tab" id="tab-about" aria-selected="false" class="admin-tab">About</button>
+      <button type="button" role="tab" id="tab-projects" aria-selected="false" class="admin-tab">Projects</button>
+      <button type="button" role="tab" id="tab-certs" aria-selected="false" class="admin-tab">Certifications</button>
+      <button type="button" role="tab" id="tab-skills" aria-selected="false" class="admin-tab">Skills &amp; Tools</button>
+      <button type="button" role="tab" id="tab-exp-edu" aria-selected="false" class="admin-tab">Exp &amp; Edu</button>
+      <button type="button" role="tab" id="tab-github-contact" aria-selected="false" class="admin-tab">GitHub &amp; Contact</button>
+      <button type="button" role="tab" id="tab-raw" aria-selected="false" class="admin-tab">Raw JSON</button>
+    </div>
+
+    <div id="admin-panels" class="admin-panels">
+      <section role="tabpanel" id="panel-visibility" aria-labelledby="tab-visibility" class="admin-panel"></section>
+      <section role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" class="admin-panel" hidden></section>
+      <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" class="admin-panel" hidden></section>
+      <section role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" class="admin-panel" hidden></section>
+      <section role="tabpanel" id="panel-certs" aria-labelledby="tab-certs" class="admin-panel" hidden></section>
+      <section role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" class="admin-panel" hidden></section>
+      <section role="tabpanel" id="panel-exp-edu" aria-labelledby="tab-exp-edu" class="admin-panel" hidden></section>
+      <section role="tabpanel" id="panel-github-contact" aria-labelledby="tab-github-contact" class="admin-panel" hidden></section>
+      <section role="tabpanel" id="panel-raw" aria-labelledby="tab-raw" class="admin-panel" hidden></section>
+    </div>
+  </main>
+
+  <!-- GitHub Push Modal -->
+  <dialog id="github-push-modal" class="modal-dialog modal-sm" closedby="any" aria-labelledby="gh-push-title">
+    <div class="modal-panel">
+      <button type="button" class="icon-btn modal-close" data-close-dialog="github-push-modal" aria-label="Close GitHub push dialog">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="modal-header">
+        <span class="eyebrow">// GitHub Sync</span>
+        <h1 id="gh-push-title" class="modal-title">Push to GitHub</h1>
+        <p class="modal-subtitle">Commit your updated <code>data/portfolio.json</code> directly to your repository.</p>
+      </div>
+      <form id="github-push-form" class="form-stack">
+        <div class="field-group">
+          <label for="gh-repo">Repository (owner/name)</label>
+          <input id="gh-repo" type="text" required value="devshehan6/my-portpolio" />
+        </div>
+        <div class="admin-row-2">
+          <div class="field-group">
+            <label for="gh-branch">Branch</label>
+            <input id="gh-branch" type="text" required value="main" />
+          </div>
+          <div class="field-group">
+            <label for="gh-path">File Path</label>
+            <input id="gh-path" type="text" required value="data/portfolio.json" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="gh-token">GitHub Personal Access Token (contents:write)</label>
+          <input id="gh-token" type="password" required placeholder="ghp_... or github_pat_..." autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label for="gh-commit-msg">Commit Message</label>
+          <input id="gh-commit-msg" type="text" required value="Update portfolio data via Admin" />
+        </div>
+        <button type="submit" class="btn btn-primary w-full" id="gh-push-submit">
+          <i data-lucide="upload-cloud"></i>
+          <span>Commit &amp; Push</span>
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

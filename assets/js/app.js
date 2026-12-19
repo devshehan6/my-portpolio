@@ -1,18 +1,21 @@
 /* ==========================================================================
-   DevShehan Portfolio — JSON-Driven Rendering Engine
-   Pure vanilla JS (zero build step) • Loads everything from data/portfolio.json
+   DevShehan Portfolio — Rendering Engine
+   Pure vanilla JS (zero build step)
    ========================================================================== */
 
 (() => {
   'use strict';
 
   const DATA_URL = './data/portfolio.json';
+  const DRAFT_STORAGE_KEY = 'portfolio_admin_draft';
   const PLACEHOLDER_IMG = 'images/placeholder.png';
 
   const state = {
     data: null,
     activeCategory: 'all',
     searchQuery: '',
+    projectPage: 1,
+    certPage: 1,
     typingTimer: null,
     activeGallery: null,
     slideIndex: 0,
@@ -159,7 +162,8 @@
 
   /* ---------------- Navigation ---------------- */
   function isSectionEnabled(data, key) {
-    if (!key || key === 'home') return true;
+    if (!key) return true;
+    if (key === 'home') return Boolean(data.hero && data.hero.enabled !== false);
     const section = data[key];
     return Boolean(section && section.enabled !== false);
   }
@@ -189,7 +193,7 @@
 
   /* ---------------- Section Builders ---------------- */
   function buildHero(hero) {
-    if (!hero) return '';
+    if (!hero || hero.enabled === false) return '';
     const rolesHtml = (hero.roles || [])
       .map((r, i) => `${i > 0 ? '<span class="role-sep" aria-hidden="true">•</span>' : ''}<span>${esc(r)}</span>`)
       .join('');
@@ -291,16 +295,16 @@
     const specs = (about.specializations || [])
       .map((s) => `<span class="spec-chip ${toneClass(s.tone)}">${icon(s.icon)}<span>${esc(s.label)}</span></span>`)
       .join('');
-    const stats = (about.highlights || [])
-      .map((h) => `
-        <div class="surface-card stat-card card-interactive ${toneClass(h.tone)}">
-          <div class="stat-metric">${esc(h.metric)}</div>
-          <div>
-            <div class="stat-title">${esc(h.title)}</div>
-            <div class="stat-sub">${esc(h.subtitle)}</div>
-          </div>
-        </div>`)
-      .join('');
+
+    const profile = about.personalProfile;
+    const showProfile = Boolean(profile && profile.enabled !== false && Array.isArray(profile.items) && profile.items.length);
+    const previewItems = showProfile
+      ? profile.items.slice(0, 4).map((item) => `
+          <div class="profile-preview-row">
+            <span class="profile-preview-label">${item.icon ? icon(item.icon) : ''}<span>${esc(item.label)}</span></span>
+            <span class="profile-preview-value">${esc(item.value)}</span>
+          </div>`).join('')
+      : '';
 
     return `
       <section id="about" class="section reveal">
@@ -309,7 +313,7 @@
             <span class="eyebrow">${esc(about.eyebrow)}</span>
             <h2 class="section-title">${esc(about.title)}</h2>
           </div>
-          <div class="about-grid">
+          <div class="about-grid ${showProfile ? '' : 'is-single'}">
             <div class="surface-card about-main">
               <h3>${esc(about.headline)}</h3>
               ${paragraphs}
@@ -319,7 +323,22 @@
                   <div class="chip-group">${specs}</div>
                 </div>` : ''}
             </div>
-            <div class="highlights-grid">${stats}</div>
+            ${showProfile ? `
+              <button type="button" class="surface-card profile-summary-card card-interactive" data-open-profile aria-label="View full personal profile details">
+                <div class="profile-summary-head">
+                  <div>
+                    <span class="eyebrow">${esc(profile.eyebrow || '// Personal Details')}</span>
+                    <h3>${esc(profile.title || 'Personal Profile')}</h3>
+                  </div>
+                  <span class="profile-arrow-btn" aria-hidden="true">${icon('arrow-right')}</span>
+                </div>
+                ${profile.subtitle ? `<p class="profile-summary-sub">${esc(profile.subtitle)}</p>` : ''}
+                <div class="profile-preview-list">${previewItems}</div>
+                <div class="profile-summary-foot">
+                  <span>View all ${profile.items.length} details</span>
+                  ${icon('arrow-up-right')}
+                </div>
+              </button>` : ''}
           </div>
         </div>
       </section>`;
@@ -356,12 +375,61 @@
           </div>
 
           <div class="projects-grid" id="projects-grid"></div>
+          <nav class="pagination-bar" id="projects-pagination" aria-label="Projects pagination" hidden></nav>
         </div>
       </section>`;
   }
 
+  function renderPagination(container, kind, currentPage, totalItems, pageSize) {
+    if (!container) return;
+    const totalPages = Math.ceil(totalItems / pageSize);
+    if (totalPages <= 1) {
+      container.innerHTML = '';
+      container.hidden = true;
+      return;
+    }
+
+    const start = (currentPage - 1) * pageSize + 1;
+    const end = Math.min(currentPage * pageSize, totalItems);
+    const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
+      .map((p) => `
+        <button
+          type="button"
+          class="page-btn ${p === currentPage ? 'active' : ''}"
+          data-page-kind="${esc(kind)}"
+          data-page="${p}"
+          aria-label="Page ${p}"
+          ${p === currentPage ? 'aria-current="page"' : ''}
+        >${p}</button>`)
+      .join('');
+
+    container.hidden = false;
+    container.innerHTML = `
+      <span class="pagination-info">Showing ${start}–${end} of ${totalItems}</span>
+      <div class="pagination-controls">
+        <button
+          type="button"
+          class="page-btn page-nav"
+          data-page-kind="${esc(kind)}"
+          data-page="${currentPage - 1}"
+          ${currentPage <= 1 ? 'disabled' : ''}
+          aria-label="Previous page"
+        >${icon('chevron-left')}</button>
+        ${pages}
+        <button
+          type="button"
+          class="page-btn page-nav"
+          data-page-kind="${esc(kind)}"
+          data-page="${currentPage + 1}"
+          ${currentPage >= totalPages ? 'disabled' : ''}
+          aria-label="Next page"
+        >${icon('chevron-right')}</button>
+      </div>`;
+  }
+
   function renderProjectCards() {
     const grid = $('#projects-grid');
+    const pagination = $('#projects-pagination');
     const sec = state.data?.projectsSection;
     if (!grid || !sec) return;
 
@@ -379,10 +447,20 @@
         <div class="surface-card empty-state">
           <p>No projects match your filter. Try clearing the search or choosing "All Projects".</p>
         </div>`;
+      if (pagination) {
+        pagination.innerHTML = '';
+        pagination.hidden = true;
+      }
       return;
     }
 
-    grid.innerHTML = filtered
+    const pageSize = Math.max(1, Number(sec.pageSize) || 6);
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    state.projectPage = Math.min(Math.max(1, state.projectPage), totalPages);
+    const startIdx = (state.projectPage - 1) * pageSize;
+    const paged = filtered.slice(startIdx, startIdx + pageSize);
+
+    grid.innerHTML = paged
       .map((p) => {
         const visibleTech = (p.tech || []).slice(0, 4);
         const extraCount = (p.tech || []).length - visibleTech.length;
@@ -427,6 +505,7 @@
       })
       .join('');
 
+    renderPagination(pagination, 'projects', state.projectPage, filtered.length, pageSize);
     refreshIcons();
   }
 
@@ -530,7 +609,33 @@
 
   function buildCertifications(sec) {
     if (!sec || sec.enabled === false) return '';
-    const cards = (sec.items || [])
+    return `
+      <section id="certifications" class="section reveal">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">${esc(sec.eyebrow)}</span>
+            <h2 class="section-title">${esc(sec.title)}</h2>
+          </div>
+          <div class="grid-4" id="certifications-grid"></div>
+          <nav class="pagination-bar" id="certifications-pagination" aria-label="Certifications pagination" hidden></nav>
+        </div>
+      </section>`;
+  }
+
+  function renderCertificationCards() {
+    const grid = $('#certifications-grid');
+    const pagination = $('#certifications-pagination');
+    const sec = state.data?.certificationsSection;
+    if (!grid || !sec) return;
+
+    const items = sec.items || [];
+    const pageSize = Math.max(1, Number(sec.pageSize) || 4);
+    const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+    state.certPage = Math.min(Math.max(1, state.certPage), totalPages);
+    const startIdx = (state.certPage - 1) * pageSize;
+    const paged = items.slice(startIdx, startIdx + pageSize);
+
+    grid.innerHTML = paged
       .map((c) => `
         <div class="surface-card cert-card card-interactive">
           <span class="badge ${toneClass(c.statusTone)}">${esc(c.status)}</span>
@@ -539,21 +644,13 @@
         </div>`)
       .join('');
 
-    return `
-      <section id="certifications" class="section reveal">
-        <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">${esc(sec.eyebrow)}</span>
-            <h2 class="section-title">${esc(sec.title)}</h2>
-          </div>
-          <div class="grid-4">${cards}</div>
-        </div>
-      </section>`;
+    renderPagination(pagination, 'certs', state.certPage, items.length, pageSize);
+    refreshIcons();
   }
 
   function buildHardware(sec) {
     if (!sec || sec.enabled === false) return '';
-    const hw = (sec.hardwareTools || [])
+    const renderToolCards = (list) => (list || [])
       .map((t) => `
         <div class="tool-mini-card ${toneClass(t.tone)}">
           <span class="tool-mini-name">${esc(t.name)}</span>
@@ -561,13 +658,9 @@
         </div>`)
       .join('');
 
-    const cr = (sec.creativeTools || [])
-      .map((t) => `
-        <div class="tool-mini-card ${toneClass(t.tone)}">
-          <span class="tool-mini-name">${esc(t.name)}</span>
-          <span class="tool-mini-role">${esc(t.role)}</span>
-        </div>`)
-      .join('');
+    const hw = renderToolCards(sec.hardwareTools);
+    const dev = renderToolCards(sec.devTools);
+    const cr = renderToolCards(sec.creativeTools);
 
     return `
       <section id="hardware" class="section reveal">
@@ -580,6 +673,9 @@
               <p class="hardware-lead">${esc(sec.subtitle)}</p>
               <p class="hardware-desc">${esc(sec.description)}</p>
               ${hw ? `<div class="grid-4">${hw}</div>` : ''}
+              ${dev ? `
+                <div class="tool-subhead">${esc(sec.devToolsTitle || 'Development & Version Control Tools')}</div>
+                <div class="grid-4">${dev}</div>` : ''}
               ${cr ? `
                 <div class="tool-subhead">${esc(sec.creativeToolsTitle || 'Creative & Production Tools')}</div>
                 <div class="grid-4">${cr}</div>` : ''}
@@ -640,7 +736,7 @@
                 <span>@${esc(sec.username)}</span>
               </a>
             </div>
-            ${stats ? `<div class="github-stats">${stats}</div>` : ''}
+            ${stats ? `<div class="github-stats" id="github-stats">${stats}</div>` : '<div class="github-stats" id="github-stats"></div>'}
             ${sec.activityGraphUrl ? `
               <div class="github-graph-wrap" id="github-graph-wrap">
                 <img
@@ -768,10 +864,6 @@
         </div>
         <div class="footer-links">
           ${links}
-          <button type="button" class="footer-db-btn" id="open-db-btn">
-            ${icon('database')}
-            <span>${esc(footer.dataHint || 'portfolio.json')}</span>
-          </button>
         </div>
         <div class="footer-copy">${esc(footer.copyright)}</div>
       </div>`;
@@ -863,6 +955,26 @@
     openDialog('edu-modal');
   }
 
+  function openProfileModal() {
+    const profile = state.data?.about?.personalProfile;
+    if (!profile || profile.enabled === false) return;
+    $('#profile-modal-eyebrow').textContent = profile.eyebrow || '// Personal Details';
+    $('#profile-modal-title').textContent = profile.title || 'Personal Profile';
+    $('#profile-modal-subtitle').textContent = profile.subtitle || '';
+    $('#profile-modal-list').innerHTML = (profile.items || [])
+      .map((item) => `
+        <div class="profile-detail-item ${toneClass(item.tone)}">
+          <div class="profile-detail-label">
+            ${item.icon ? icon(item.icon) : ''}
+            <span>${esc(item.label)}</span>
+          </div>
+          <div class="profile-detail-value">${esc(item.value)}</div>
+        </div>`)
+      .join('');
+    refreshIcons();
+    openDialog('profile-modal');
+  }
+
   function openCreativeModal(catId) {
     const cat = (state.data?.creativeSection?.categories || []).find((c) => c.id === catId);
     if (!cat || !cat.items?.length) return;
@@ -890,11 +1002,66 @@
       .join('');
   }
 
-  function openDbModal() {
-    if (!state.data) return;
-    $('#db-modal-meta').textContent = `Schema v${state.data.schemaVersion || '1.0'} · Last updated: ${state.data.lastUpdated || 'N/A'}`;
-    $('#db-json-preview').textContent = JSON.stringify(state.data, null, 2);
-    openDialog('db-modal');
+  async function syncGithubProfile(data) {
+    const gh = data?.githubSection;
+    if (!gh || gh.enabled === false || gh.autoSync === false || !gh.username) return;
+
+    try {
+      const userRes = await fetch(`https://api.github.com/users/${encodeURIComponent(gh.username)}`);
+      if (!userRes.ok) return;
+      const profile = await userRes.json();
+
+      // Update About highlight if marked for GitHub sync
+      if (typeof profile.public_repos === 'number') {
+        $$('[data-sync-github-repos] .stat-metric').forEach((el) => {
+          el.textContent = `${profile.public_repos}`;
+        });
+      }
+
+      const statsEl = $('#github-stats');
+      if (statsEl) {
+        const existingFocus = (gh.stats || []).find((s) => /focus/i.test(s.label));
+        let focusValue = existingFocus?.value || 'Open Source';
+
+        // Try fetching recent repos to summarize top languages
+        try {
+          const reposRes = await fetch(`https://api.github.com/users/${encodeURIComponent(gh.username)}/repos?per_page=100&sort=updated`);
+          if (reposRes.ok) {
+            const repos = await reposRes.json();
+            if (Array.isArray(repos) && repos.length) {
+              const langCounts = {};
+              repos.forEach((r) => {
+                if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+              });
+              const topLangs = Object.entries(langCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 3)
+                .map(([lang]) => lang);
+              if (topLangs.length) focusValue = topLangs.join(' · ');
+            }
+          }
+        } catch {
+          // Ignore repo fetch failure; keep fallback focus value
+        }
+
+        const liveStats = [
+          { label: 'Public Repos', value: String(profile.public_repos ?? 0) },
+          { label: 'Followers', value: String(profile.followers ?? 0) },
+          { label: 'Following', value: String(profile.following ?? 0) },
+          { label: 'Top Languages', value: focusValue }
+        ];
+
+        statsEl.innerHTML = liveStats
+          .map((s) => `
+            <div class="github-stat-box">
+              <div class="github-stat-val">${esc(s.value)}</div>
+              <div class="github-stat-lbl">${esc(s.label)}</div>
+            </div>`)
+          .join('');
+      }
+    } catch {
+      // Offline or rate-limited: keep static fallback values from portfolio.json
+    }
   }
 
   /* ---------------- Effects ---------------- */
@@ -1081,14 +1248,32 @@
       const eduTrigger = e.target.closest('[data-open-edu]');
       if (eduTrigger) openEduModal(eduTrigger.dataset.openEdu);
 
+      const profileTrigger = e.target.closest('[data-open-profile]');
+      if (profileTrigger) openProfileModal();
+
       const creativeTrigger = e.target.closest('[data-open-creative]');
       if (creativeTrigger) openCreativeModal(creativeTrigger.dataset.openCreative);
 
       const filterBtn = e.target.closest('[data-filter]');
       if (filterBtn) {
         state.activeCategory = filterBtn.dataset.filter;
+        state.projectPage = 1;
         $$('[data-filter]').forEach((b) => b.classList.toggle('active', b === filterBtn));
         renderProjectCards();
+      }
+
+      const pageBtn = e.target.closest('[data-page-kind][data-page]');
+      if (pageBtn && !pageBtn.disabled) {
+        const nextPage = Number(pageBtn.dataset.page);
+        if (pageBtn.dataset.pageKind === 'projects') {
+          state.projectPage = nextPage;
+          renderProjectCards();
+          $('#projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (pageBtn.dataset.pageKind === 'certs') {
+          state.certPage = nextPage;
+          renderCertificationCards();
+          $('#certifications')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
 
       const slideDot = e.target.closest('[data-slide]');
@@ -1096,8 +1281,6 @@
         state.slideIndex = Number(slideDot.dataset.slide) || 0;
         renderCreativeSlide();
       }
-
-      if (e.target.closest('#open-db-btn')) openDbModal();
 
       if (e.target.closest('#copy-email-btn')) {
         const email = state.data?.contactSection?.email || '';
@@ -1113,6 +1296,7 @@
     document.addEventListener('input', (e) => {
       if (e.target.id === 'project-search') {
         state.searchQuery = e.target.value;
+        state.projectPage = 1;
         renderProjectCards();
       }
     });
@@ -1129,26 +1313,6 @@
       const len = state.activeGallery.items.length;
       state.slideIndex = (state.slideIndex + 1) % len;
       renderCreativeSlide();
-    });
-
-    $('#db-download-btn')?.addEventListener('click', () => {
-      if (!state.data) return;
-      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'portfolio.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Downloaded portfolio.json');
-    });
-
-    $('#db-copy-btn')?.addEventListener('click', () => {
-      if (!state.data || !navigator.clipboard) return;
-      navigator.clipboard.writeText(JSON.stringify(state.data, null, 2)).then(
-        () => showToast('JSON copied to clipboard!'),
-        () => showToast('Copy failed — use Download JSON instead.')
-      );
     });
 
     document.addEventListener('submit', async (e) => {
@@ -1188,26 +1352,13 @@
     });
 
     $('#retry-fetch-btn')?.addEventListener('click', loadPortfolio);
-    $('#manual-json-input')?.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result));
-          renderApp(parsed);
-          showToast(`Loaded ${file.name}`);
-        } catch {
-          showToast('Invalid JSON file. Please check syntax.');
-        }
-      };
-      reader.readAsText(file);
-    });
   }
 
   /* ---------------- Main Render ---------------- */
   function renderApp(data) {
     state.data = data;
+    state.projectPage = 1;
+    state.certPage = 1;
     applyMetaAndTheme(data);
     renderNavigation(data);
 
@@ -1228,6 +1379,7 @@
     ].join('');
 
     renderProjectCards();
+    renderCertificationCards();
     renderFooter(data.footer);
 
     $('#app-loading').hidden = true;
@@ -1239,12 +1391,22 @@
     initScrollRevealAndNavSpy();
     initCursor(data.theme?.enableCustomCursor !== false);
     if (!state.particlesRaf) initParticles(data.theme?.enableParticles !== false);
+    syncGithubProfile(data);
   }
 
   async function loadPortfolio() {
     $('#app-loading').hidden = false;
     $('#app-error').hidden = true;
     try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('preview') === '1') {
+        const draft = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (draft) {
+          renderApp(JSON.parse(draft));
+          showToast('Previewing local admin draft');
+          return;
+        }
+      }
       const res = await fetch(`${DATA_URL}?v=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
@@ -1254,7 +1416,7 @@
       $('#app-error').hidden = false;
       const msgEl = $('#error-message');
       if (msgEl) {
-        msgEl.textContent = `Could not fetch ${DATA_URL} (${err.message}). If opening index.html directly via file://, start a local HTTP server or host on GitHub Pages.`;
+        msgEl.textContent = `Could not load portfolio data (${err.message}). If opening index.html directly via file://, start a local HTTP server or host on GitHub Pages.`;
       }
       refreshIcons();
     }

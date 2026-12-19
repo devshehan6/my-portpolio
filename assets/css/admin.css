@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Portfolio Admin Stylesheet
+   ========================================================================== */
+
+.admin-body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.admin-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding-block: 0.75rem;
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.admin-main {
+  padding-block: 1.5rem 4rem;
+}
+
+/* Accessible Single-Row Scrollable Tablist */
+.admin-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: thin;
+}
+
+.admin-tab {
+  flex: none;
+  position: relative;
+  padding: 0.65rem 1rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.admin-tab:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.admin-tab[aria-selected="true"] {
+  color: var(--accent-cyan);
+}
+
+.admin-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--accent-cyan);
+}
+
+.admin-tab:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.admin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-panel[hidden] {
+  display: none;
+}
+
+.admin-card {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-card-head h2,
+.admin-card-head h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+}
+
+.admin-card-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.admin-row-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.admin-row-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+@media (min-width: 680px) {
+  .admin-row-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-row-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.admin-panel input[type="text"],
+.admin-panel input[type="url"],
+.admin-panel input[type="email"],
+.admin-panel input[type="number"],
+.admin-panel select,
+.admin-panel textarea {
+  width: 100%;
+  padding: 0.62rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(6, 10, 18, 0.85);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+}
+
+.admin-panel textarea {
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.admin-panel input:focus,
+.admin-panel select:focus,
+.admin-panel textarea:focus {
+  outline: none;
+  border-color: rgba(6, 182, 212, 0.7);
+}
+
+/* Visibility Switches Grid */
+.visibility-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.85rem;
+}
+
+.visibility-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: rgba(6, 10, 18, 0.72);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.visibility-item:hover {
+  border-color: rgba(6, 182, 212, 0.35);
+}
+
+.visibility-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.visibility-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.visibility-key {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Accessible Switch Control */
+.admin-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex: none;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.admin-switch:checked {
+  background: rgba(6, 182, 212, 0.32);
+  border-color: var(--accent-cyan);
+}
+
+.admin-switch:checked::before {
+  transform: translateX(20px);
+  background: var(--accent-cyan);
+}
+
+.admin-switch:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+/* Repeater Item Cards */
+.repeater-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.repeater-item {
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(6, 10, 18, 0.72);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.repeater-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.repeater-item-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.repeater-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-danger-ghost {
+  color: #f87171;
+}
+
+.btn-danger-ghost:hover {
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.raw-json-textarea {
+  min-height: 60vh !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.8rem !important;
+  line-height: 1.55 !important;
+  tab-size: 2;
+}
+
+.raw-status {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.raw-status.ok {
+  color: #34d399;
+}
+
+.raw-status.err {
+  color: #f87171;
+}

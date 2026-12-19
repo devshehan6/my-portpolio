@@ -29,18 +29,59 @@
     "logoAlt": "Shehan Rajapaksha profile avatar"
   },
   "navigation": [
-    { "label": "Home", "href": "#home", "sectionKey": "home" },
-    { "label": "About", "href": "#about", "sectionKey": "about" },
-    { "label": "Projects", "href": "#projects", "sectionKey": "projectsSection" },
-    { "label": "Skills", "href": "#skills", "sectionKey": "skillsSection" },
-    { "label": "Experience", "href": "#experience", "sectionKey": "experienceSection" },
-    { "label": "Education", "href": "#education", "sectionKey": "educationSection" },
-    { "label": "Certifications", "href": "#certifications", "sectionKey": "certificationsSection" },
-    { "label": "Hardware", "href": "#hardware", "sectionKey": "beyondSoftwareSection" },
-    { "label": "Creative", "href": "#creative", "sectionKey": "creativeSection" },
-    { "label": "Contact", "href": "#contact", "sectionKey": "contactSection" }
+    {
+      "label": "Home",
+      "href": "#home",
+      "sectionKey": "home"
+    },
+    {
+      "label": "About",
+      "href": "#about",
+      "sectionKey": "about"
+    },
+    {
+      "label": "Projects",
+      "href": "#projects",
+      "sectionKey": "projectsSection"
+    },
+    {
+      "label": "Skills",
+      "href": "#skills",
+      "sectionKey": "skillsSection"
+    },
+    {
+      "label": "Experience",
+      "href": "#experience",
+      "sectionKey": "experienceSection"
+    },
+    {
+      "label": "Education",
+      "href": "#education",
+      "sectionKey": "educationSection"
+    },
+    {
+      "label": "Certifications",
+      "href": "#certifications",
+      "sectionKey": "certificationsSection"
+    },
+    {
+      "label": "Hardware",
+      "href": "#hardware",
+      "sectionKey": "beyondSoftwareSection"
+    },
+    {
+      "label": "Creative",
+      "href": "#creative",
+      "sectionKey": "creativeSection"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact",
+      "sectionKey": "contactSection"
+    }
   ],
   "hero": {
+    "enabled": true,
     "badge": "Open for Opportunities",
     "badgeActive": true,
     "greeting": "Hi, I'm",
@@ -85,15 +126,55 @@
     ],
     "terminal": {
       "host": "shehan@dev-workstation:~",
-      "comment": "// System Initialized. Loading portfolio.json...",
+      "comment": "// System Initialized. Workspace ready.",
       "objectName": "developer",
       "fields": [
-        { "key": "name", "value": "Shehan Rajapaksha", "type": "string", "tone": "emerald" },
-        { "key": "role", "value": "Developer & IoT Engineer", "type": "string", "tone": "emerald" },
-        { "key": "location", "value": "Kegalle, Sri Lanka", "type": "string", "tone": "emerald" },
-        { "key": "software", "value": ["JS/TS", "Python", "Vue.js", "ASP.NET"], "type": "array", "tone": "cyan" },
-        { "key": "hardware", "value": ["ESP32", "Arduino", "74HC595", "KiCad"], "type": "array", "tone": "violet" },
-        { "key": "status", "value": "Building the Future", "type": "string", "tone": "emerald" }
+        {
+          "key": "name",
+          "value": "Shehan Rajapaksha",
+          "type": "string",
+          "tone": "emerald"
+        },
+        {
+          "key": "role",
+          "value": "Developer & IoT Engineer",
+          "type": "string",
+          "tone": "emerald"
+        },
+        {
+          "key": "location",
+          "value": "Kegalle, Sri Lanka",
+          "type": "string",
+          "tone": "emerald"
+        },
+        {
+          "key": "software",
+          "value": [
+            "JS/TS",
+            "Python",
+            "Vue.js",
+            "ASP.NET"
+          ],
+          "type": "array",
+          "tone": "cyan"
+        },
+        {
+          "key": "hardware",
+          "value": [
+            "ESP32",
+            "Arduino",
+            "74HC595",
+            "KiCad"
+          ],
+          "type": "array",
+          "tone": "violet"
+        },
+        {
+          "key": "status",
+          "value": "Building the Future",
+          "type": "string",
+          "tone": "emerald"
+        }
       ],
       "prompt": "shehan@dev:~$",
       "typingPhrases": [
@@ -102,7 +183,12 @@
         "kicad --export-gerber board.kicad_pcb",
         "git push origin main"
       ],
-      "tags": ["Full-Stack", "Embedded IoT", "Compiler Design", "PCB Design"]
+      "tags": [
+        "Full-Stack",
+        "Embedded IoT",
+        "Compiler Design",
+        "PCB Design"
+      ]
     }
   },
   "about": {
@@ -116,41 +202,103 @@
     ],
     "specializationsLabel": "Focus Areas & Interests",
     "specializations": [
-      { "label": "Full-Stack Web", "icon": "code-2", "tone": "cyan" },
-      { "label": "Embedded & IoT", "icon": "cpu", "tone": "emerald" },
-      { "label": "Compiler & DSL Design", "icon": "terminal", "tone": "blue" },
-      { "label": "PCB Design (KiCad)", "icon": "circuit-board", "tone": "violet" },
-      { "label": "Computer Vision & AI", "icon": "brain", "tone": "cyan" },
-      { "label": "Robotics", "icon": "bot", "tone": "blue" },
-      { "label": "UI/UX & Graphic Design", "icon": "layout", "tone": "pink" },
-      { "label": "Photography", "icon": "camera", "tone": "amber" }
-    ],
-    "highlights": [
       {
-        "metric": "6M",
-        "title": "Full Stack Software",
-        "subtitle": "Commercial engineering internship at Paymedia",
+        "label": "Full-Stack Web",
+        "icon": "code-2",
         "tone": "cyan"
       },
       {
-        "metric": "56+",
-        "title": "GitHub Repositories",
-        "subtitle": "Web apps, Python tools, IoT & hardware experiments",
-        "tone": "violet"
+        "label": "Embedded & IoT",
+        "icon": "cpu",
+        "tone": "emerald"
       },
       {
-        "metric": "2",
-        "title": "AI/ML Stages",
-        "subtitle": "SLIIT AI/ML Engineer Stage 1 & Stage 2 completed",
+        "label": "Compiler & DSL Design",
+        "icon": "terminal",
         "tone": "blue"
       },
       {
-        "metric": "E2E",
-        "title": "Hardware + Software",
-        "subtitle": "From ESP32 firmware & PCBs to live web studios",
-        "tone": "emerald"
+        "label": "PCB Design (KiCad)",
+        "icon": "circuit-board",
+        "tone": "violet"
+      },
+      {
+        "label": "Computer Vision & AI",
+        "icon": "brain",
+        "tone": "cyan"
+      },
+      {
+        "label": "Robotics",
+        "icon": "bot",
+        "tone": "blue"
+      },
+      {
+        "label": "UI/UX & Graphic Design",
+        "icon": "layout",
+        "tone": "pink"
+      },
+      {
+        "label": "Photography",
+        "icon": "camera",
+        "tone": "amber"
       }
-    ]
+    ],
+    "personalProfile": {
+      "enabled": true,
+      "eyebrow": "// Personal Details",
+      "title": "Personal Profile",
+      "subtitle": "Essential bio-data, physical details, and background.",
+      "items": [
+        {
+          "label": "Full Name",
+          "value": "Shehan Rajapaksha",
+          "icon": "user",
+          "tone": "cyan"
+        },
+        {
+          "label": "Date of Birth",
+          "value": "2003 (Update in Admin)",
+          "icon": "calendar",
+          "tone": "blue"
+        },
+        {
+          "label": "Height",
+          "value": "Update in Admin",
+          "icon": "ruler",
+          "tone": "violet"
+        },
+        {
+          "label": "Blood Group",
+          "value": "Update in Admin",
+          "icon": "droplet",
+          "tone": "pink"
+        },
+        {
+          "label": "Nationality",
+          "value": "Sri Lankan",
+          "icon": "flag",
+          "tone": "emerald"
+        },
+        {
+          "label": "Languages",
+          "value": "Sinhala, English",
+          "icon": "languages",
+          "tone": "amber"
+        },
+        {
+          "label": "Location",
+          "value": "Kegalle, Sri Lanka",
+          "icon": "map-pin",
+          "tone": "cyan"
+        },
+        {
+          "label": "Availability",
+          "value": "Open for Opportunities",
+          "icon": "briefcase",
+          "tone": "emerald"
+        }
+      ]
+    }
   },
   "projectsSection": {
     "enabled": true,
@@ -158,13 +306,32 @@
     "title": "Featured Projects",
     "subtitle": "Filter by domain or click any project card to inspect full architecture, highlights, and links.",
     "enableSearch": true,
+    "pageSize": 6,
     "categories": [
-      { "id": "all", "label": "All Projects" },
-      { "id": "iot", "label": "IoT & Hardware" },
-      { "id": "compiler", "label": "Compilers & Tools" },
-      { "id": "fullstack", "label": "Full-Stack Web" },
-      { "id": "ai", "label": "AI & Vision" },
-      { "id": "community", "label": "Community" }
+      {
+        "id": "all",
+        "label": "All Projects"
+      },
+      {
+        "id": "iot",
+        "label": "IoT & Hardware"
+      },
+      {
+        "id": "compiler",
+        "label": "Compilers & Tools"
+      },
+      {
+        "id": "fullstack",
+        "label": "Full-Stack Web"
+      },
+      {
+        "id": "ai",
+        "label": "AI & Vision"
+      },
+      {
+        "id": "community",
+        "label": "Community"
+      }
     ],
     "items": [
       {
@@ -187,12 +354,32 @@
           "Supports MUX inputs (ixM.C), shift-register outputs (oxR.P), direct outputs (o6–o10), RISES/FALLS, FOR timers & LATCH_ON"
         ],
         "metrics": [
-          { "label": "Automated Tests", "value": "54 / 54 Passed" },
-          { "label": "Diagnostics", "value": "17 Errors · 3 Warnings" },
-          { "label": "Dependencies", "value": "Zero (Pure JS)" },
-          { "label": "Scan Loop", "value": "10ms Emulated" }
+          {
+            "label": "Automated Tests",
+            "value": "54 / 54 Passed"
+          },
+          {
+            "label": "Diagnostics",
+            "value": "17 Errors · 3 Warnings"
+          },
+          {
+            "label": "Dependencies",
+            "value": "Zero (Pure JS)"
+          },
+          {
+            "label": "Scan Loop",
+            "value": "10ms Emulated"
+          }
         ],
-        "tech": ["JavaScript (UMD)", "Compiler Design", "AST / EBNF", "JSON Schema", "HTML/CSS", "Node.js", "ESP32 Automation"],
+        "tech": [
+          "JavaScript (UMD)",
+          "Compiler Design",
+          "AST / EBNF",
+          "JSON Schema",
+          "HTML/CSS",
+          "Node.js",
+          "ESP32 Automation"
+        ],
         "links": [
           {
             "label": "Open Web IDE",
@@ -222,12 +409,32 @@
           "Custom 7px bitmap font text generator across 4 directions with automatic row expansion"
         ],
         "metrics": [
-          { "label": "Outputs", "value": "16 LEDs (2× 74HC595)" },
-          { "label": "Trigger", "value": "IR Sensor Sync" },
-          { "label": "Text Engine", "value": "7px Bitmap · 4-Way" },
-          { "label": "Frontend", "value": "Pure HTML/CSS/JS" }
+          {
+            "label": "Outputs",
+            "value": "16 LEDs (2× 74HC595)"
+          },
+          {
+            "label": "Trigger",
+            "value": "IR Sensor Sync"
+          },
+          {
+            "label": "Text Engine",
+            "value": "7px Bitmap · 4-Way"
+          },
+          {
+            "label": "Frontend",
+            "value": "Pure HTML/CSS/JS"
+          }
         ],
-        "tech": ["ESP32", "C++ / Arduino", "74HC595", "IR Sensor", "Local HTTP API", "HTML/CSS/JS", "JSON"],
+        "tech": [
+          "ESP32",
+          "C++ / Arduino",
+          "74HC595",
+          "IR Sensor",
+          "Local HTTP API",
+          "HTML/CSS/JS",
+          "JSON"
+        ],
         "links": [
           {
             "label": "Open Studio",
@@ -262,7 +469,14 @@
           "Switchable W/A/S/D or Arrow key mapping with persistent config.json settings",
           "One-click game executable launcher directly inside the controller GUI"
         ],
-        "tech": ["Arduino", "Python", "CustomTkinter", "USB Serial", "OLED", "Electronics"],
+        "tech": [
+          "Arduino",
+          "Python",
+          "CustomTkinter",
+          "USB Serial",
+          "OLED",
+          "Electronics"
+        ],
         "links": [
           {
             "label": "Repository",
@@ -290,7 +504,14 @@
           "Built with Vue.js frontend and ASP.NET REST API backend architecture",
           "Deployed live on Vercel for public preview and testing"
         ],
-        "tech": ["Vue.js", "ASP.NET", "REST API", "MySQL", "JavaScript", "Vercel"],
+        "tech": [
+          "Vue.js",
+          "ASP.NET",
+          "REST API",
+          "MySQL",
+          "JavaScript",
+          "Vercel"
+        ],
         "links": [
           {
             "label": "Live Demo",
@@ -324,7 +545,14 @@
           "Four-corner pixel calibration mapping camera coordinates to whiteboard geometry",
           "Arduino firmware driving two stepper motor drivers and an optional pen-lift servo"
         ],
-        "tech": ["Python", "Computer Vision", "Arduino", "Stepper Motors", "Servo", "Serial"],
+        "tech": [
+          "Python",
+          "Computer Vision",
+          "Arduino",
+          "Stepper Motors",
+          "Servo",
+          "Serial"
+        ],
         "links": [
           {
             "label": "Repository",
@@ -351,7 +579,13 @@
           "Clean separation between Vue.js frontend and C# / ASP.NET backend API",
           "Designed around real factory chemical safety and compliance workflows"
         ],
-        "tech": ["Vue.js", "C#", "ASP.NET", "REST API", "Industrial Safety"],
+        "tech": [
+          "Vue.js",
+          "C#",
+          "ASP.NET",
+          "REST API",
+          "Industrial Safety"
+        ],
         "links": [
           {
             "label": "Frontend Repo",
@@ -385,7 +619,12 @@
           "Encrypted message file export and secure decryption reader",
           "Graceful exception handling for invalid keys and corrupted inputs"
         ],
-        "tech": ["Python", "RSA Cryptography", "CLI", "File I/O"],
+        "tech": [
+          "Python",
+          "RSA Cryptography",
+          "CLI",
+          "File I/O"
+        ],
         "links": [
           {
             "label": "Repository",
@@ -412,7 +651,12 @@
           "Covers digital electronics, ICT fundamentals, and programming topics",
           "Includes practice questions and quick visual reference notes"
         ],
-        "tech": ["WhatsApp Channel", "Digital Electronics", "ICT Education", "Community"],
+        "tech": [
+          "WhatsApp Channel",
+          "Digital Electronics",
+          "ICT Education",
+          "Community"
+        ],
         "links": [
           {
             "label": "Join Channel",
@@ -434,40 +678,96 @@
         "title": "Programming & Web",
         "icon": "code-2",
         "tone": "cyan",
-        "skills": ["JavaScript (ES6+)", "TypeScript", "Python", "C / C++", "HTML5 / CSS3", "Vue.js", "ASP.NET (C#)", "MySQL", "REST APIs", "Git / GitHub"]
+        "skills": [
+          "JavaScript (ES6+)",
+          "TypeScript",
+          "Python",
+          "C / C++",
+          "HTML5 / CSS3",
+          "Vue.js",
+          "ASP.NET (C#)",
+          "MySQL",
+          "REST APIs",
+          "Git / GitHub"
+        ]
       },
       {
         "title": "Electronics & Embedded",
         "icon": "cpu",
         "tone": "violet",
-        "skills": ["ESP32", "Arduino", "MicroPython", "74HC595 Shift Registers", "IoT Systems", "Circuit Design", "KiCad 9.0", "GMWIN 4", "Robotics"]
+        "skills": [
+          "ESP32",
+          "Arduino",
+          "MicroPython",
+          "74HC595 Shift Registers",
+          "IoT Systems",
+          "Circuit Design",
+          "KiCad 9.0",
+          "GMWIN 4",
+          "Robotics"
+        ]
       },
       {
         "title": "AI, Vision & Data",
         "icon": "brain",
         "tone": "blue",
-        "skills": ["AI/ML Engineering (SLIIT)", "Computer Vision", "Python Data Science", "OpenCV Basics", "ML Fundamentals"]
+        "skills": [
+          "AI/ML Engineering (SLIIT)",
+          "Computer Vision",
+          "Python Data Science",
+          "OpenCV Basics",
+          "ML Fundamentals"
+        ]
       },
       {
         "title": "Design & Creative",
         "icon": "palette",
         "tone": "pink",
-        "skills": ["Adobe Photoshop", "Premiere Pro", "Draw.io", "OBS Studio", "Photography", "UI/UX Prototyping"]
+        "skills": [
+          "Adobe Photoshop",
+          "Premiere Pro",
+          "Draw.io",
+          "OBS Studio",
+          "Photography",
+          "UI/UX Prototyping"
+        ]
       },
       {
-        "title": "Systems, CCTV & Safety",
+        "title": "Systems, Networking & CCTV & Safety",
         "icon": "shield-check",
         "tone": "emerald",
         "wide": true,
-        "skills": ["Linux Basics", "Networking Fundamentals", "CCTV Installation", "Industrial Safety Management", "Microsoft Office"]
+        "skills": [
+          "Linux Basics",
+          "Networking Fundamentals",
+          "CCTV Installation",
+          "Industrial Safety Management",
+          "Microsoft Office"
+        ]
       }
     ],
     "ecosystemTitle": "Technology Ecosystem Integration",
     "ecosystem": [
-      { "label": "Frontend Stack", "flow": "HTML5 → CSS3 → JS → Vue.js", "tone": "cyan" },
-      { "label": "Backend & Data", "flow": "ASP.NET → REST API → MySQL", "tone": "blue" },
-      { "label": "Embedded & IoT", "flow": "ESP32 → 74HC595 → Web UI", "tone": "violet" },
-      { "label": "EDA & Creative", "flow": "KiCad 9.0 → Draw.io → Photoshop", "tone": "pink" }
+      {
+        "label": "Frontend Stack",
+        "flow": "HTML5 → CSS3 → JS → Vue.js",
+        "tone": "cyan"
+      },
+      {
+        "label": "Backend & Data",
+        "flow": "ASP.NET → REST API → MySQL",
+        "tone": "blue"
+      },
+      {
+        "label": "Embedded & IoT",
+        "flow": "ESP32 → 74HC595 → Web UI",
+        "tone": "violet"
+      },
+      {
+        "label": "EDA & Creative",
+        "flow": "KiCad 9.0 → Draw.io → Photoshop",
+        "tone": "pink"
+      }
     ]
   },
   "experienceSection": {
@@ -517,12 +817,36 @@
         "meta": "Index: KE/25/ECC08/1/0009 | Status: In Progress",
         "summary": "Focused on electronic systems, circuit testing, industrial automation, and embedded devices.",
         "results": [
-          { "subject": "Trade Theory (Electronics)", "grade": "In Progress", "tone": "pending" },
-          { "subject": "Trade Practical (Electronics)", "grade": "In Progress", "tone": "pending" },
-          { "subject": "Technical Drawing", "grade": "In Progress", "tone": "pending" },
-          { "subject": "Communication Skills", "grade": "In Progress", "tone": "pending" },
-          { "subject": "Engineering Science", "grade": "In Progress", "tone": "pending" },
-          { "subject": "Engineering Mathematics", "grade": "In Progress", "tone": "pending" }
+          {
+            "subject": "Trade Theory (Electronics)",
+            "grade": "In Progress",
+            "tone": "pending"
+          },
+          {
+            "subject": "Trade Practical (Electronics)",
+            "grade": "In Progress",
+            "tone": "pending"
+          },
+          {
+            "subject": "Technical Drawing",
+            "grade": "In Progress",
+            "tone": "pending"
+          },
+          {
+            "subject": "Communication Skills",
+            "grade": "In Progress",
+            "tone": "pending"
+          },
+          {
+            "subject": "Engineering Science",
+            "grade": "In Progress",
+            "tone": "pending"
+          },
+          {
+            "subject": "Engineering Mathematics",
+            "grade": "In Progress",
+            "tone": "pending"
+          }
         ]
       },
       {
@@ -534,9 +858,21 @@
         "meta": "Year: 2022 (First Sitting) | Index: 3455971",
         "summary": "Engineering Technology stream — click to inspect subject passes.",
         "results": [
-          { "subject": "Information & Communication Technology", "grade": "S Pass", "tone": "info" },
-          { "subject": "Engineering Technology", "grade": "W", "tone": "danger" },
-          { "subject": "Science for Technology", "grade": "W", "tone": "danger" }
+          {
+            "subject": "Information & Communication Technology",
+            "grade": "S Pass",
+            "tone": "info"
+          },
+          {
+            "subject": "Engineering Technology",
+            "grade": "W",
+            "tone": "danger"
+          },
+          {
+            "subject": "Science for Technology",
+            "grade": "W",
+            "tone": "danger"
+          }
         ]
       },
       {
@@ -548,15 +884,71 @@
         "meta": "Year: 2019 (First Sitting) | Index: 93002521",
         "summary": "Passed the national Ordinary Level examination — click to inspect subject results.",
         "results": [
-          { "subject": "Information Technology", "grade": "B Pass", "tone": "success" },
-          { "subject": "Mathematics", "grade": "C Pass", "tone": "cyan" },
-          { "subject": "Science", "grade": "C Pass", "tone": "cyan" },
-          { "subject": "Sinhala Language", "grade": "C Pass", "tone": "cyan" },
-          { "subject": "Religion (Buddhism)", "grade": "C Pass", "tone": "cyan" },
-          { "subject": "History", "grade": "S Pass", "tone": "info" },
-          { "subject": "Citizenship Education & Governance", "grade": "S Pass", "tone": "info" },
-          { "subject": "Drama and Theatre", "grade": "S Pass", "tone": "info" },
-          { "subject": "English", "grade": "W", "tone": "danger" }
+          {
+            "subject": "Information Technology",
+            "grade": "B Pass",
+            "tone": "success"
+          },
+          {
+            "subject": "Mathematics",
+            "grade": "C Pass",
+            "tone": "cyan"
+          },
+          {
+            "subject": "Science",
+            "grade": "C Pass",
+            "tone": "cyan"
+          },
+          {
+            "subject": "Sinhala Language",
+            "grade": "C Pass",
+            "tone": "cyan"
+          },
+          {
+            "subject": "Religion (Buddhism)",
+            "grade": "C Pass",
+            "tone": "cyan"
+          },
+          {
+            "subject": "History",
+            "grade": "S Pass",
+            "tone": "info"
+          },
+          {
+            "subject": "Citizenship Education & Governance",
+            "grade": "S Pass",
+            "tone": "info"
+          },
+          {
+            "subject": "Drama and Theatre",
+            "grade": "S Pass",
+            "tone": "info"
+          },
+          {
+            "subject": "English",
+            "grade": "W",
+            "tone": "danger"
+          }
+        ]
+      },
+      {
+        "id": "edu-1797688478024",
+        "badge": "2026",
+        "badgeTone": "cyan",
+        "title": "G.C.E. Ordinary Level",
+        "institution": "ussapitiya bla bla",
+        "summary": "Passed the national Ordinary Level examination — click to inspect subject results.",
+        "results": [
+          {
+            "subject": "English",
+            "grade": "Waiting...",
+            "tone": "pending"
+          },
+          {
+            "subject": "ICT",
+            "grade": "Waiting...",
+            "tone": "pending"
+          }
         ]
       }
     ]
@@ -565,6 +957,7 @@
     "enabled": true,
     "eyebrow": "// Qualifications",
     "title": "Professional Certifications",
+    "pageSize": 8,
     "items": [
       {
         "status": "In Progress",
@@ -618,35 +1011,100 @@
   },
   "beyondSoftwareSection": {
     "enabled": true,
-    "eyebrow": "// Hardware Engineering",
+    "eyebrow": "// Hardware & Engineering Tools",
     "title": "Beyond Software",
-    "subtitle": "Where software meets physical hardware.",
-    "description": "I specialize in building smart, connected devices using ESP32, MicroPython, and Arduino. From custom KiCad PCBs and shift-register LED arrays to browser-based IDE simulators, I bridge embedded logic with modern web apps to deliver end-to-end systems.",
+    "subtitle": "Where software meets physical hardware & everyday engineering tools.",
+    "description": "I specialize in building smart, connected devices using ESP32, MicroPython, and Arduino. From custom KiCad PCBs and shift-register LED arrays to browser-based IDE simulators, I bridge embedded logic with modern web apps and disciplined Git workflows to deliver end-to-end systems.",
     "hardwareTools": [
-      { "name": "KiCad 9.0", "role": "Schematic & PCB Design", "tone": "violet" },
-      { "name": "ESP32 & Arduino", "role": "IoT & Sensor Firmware", "tone": "cyan" },
-      { "name": "MicroPython", "role": "Embedded Scripting", "tone": "blue" },
-      { "name": "VS Code & Visual Studio", "role": "Web, .NET & Firmware Dev", "tone": "emerald" }
+      {
+        "name": "KiCad 9.0",
+        "role": "Schematic & PCB Design",
+        "tone": "violet"
+      },
+      {
+        "name": "ESP32 & Arduino",
+        "role": "IoT & Sensor Firmware",
+        "tone": "cyan"
+      },
+      {
+        "name": "MicroPython",
+        "role": "Embedded Scripting",
+        "tone": "blue"
+      },
+      {
+        "name": "Thonny And Dev C++",
+        "role": "Micropython and C Programming",
+        "tone": "emerald"
+      }
+    ],
+    "devToolsTitle": "Development & Version Control Tools",
+    "devTools": [
+      {
+        "name": "Git & GitHub",
+        "role": "Version Control & Collaboration",
+        "tone": "emerald"
+      },
+      {
+        "name": "VS Code & Visual Studio",
+        "role": "Web, .NET & Firmware Dev",
+        "tone": "cyan"
+      },
+      {
+        "name": "Node.js & npm",
+        "role": "Runtime & Package Tooling",
+        "tone": "blue"
+      },
+      {
+        "name": "Postman & DevTools",
+        "role": "API Testing & Debugging",
+        "tone": "violet"
+      }
     ],
     "creativeToolsTitle": "Production & Content Tools",
     "creativeTools": [
-      { "name": "Adobe Photoshop", "role": "Photo Editing & Graphics", "tone": "pink" },
-      { "name": "Premiere Pro", "role": "Video Editing & Cuts", "tone": "amber" },
-      { "name": "OBS Studio", "role": "Screen Recording & Streaming", "tone": "cyan" },
-      { "name": "Microsoft Office", "role": "Docs, Slides & Data Management", "tone": "blue" }
+      {
+        "name": "Adobe Photoshop",
+        "role": "Photo Editing & Graphics",
+        "tone": "pink"
+      },
+      {
+        "name": "Premiere Pro",
+        "role": "Video Editing & Cuts",
+        "tone": "amber"
+      },
+      {
+        "name": "OBS Studio",
+        "role": "Screen Recording & Streaming",
+        "tone": "cyan"
+      },
+      {
+        "name": "Microsoft Office",
+        "role": "Docs, Slides & Data Management",
+        "tone": "blue"
+      }
     ]
   },
   "githubSection": {
     "enabled": true,
+    "autoSync": true,
     "eyebrow": "// Open Source",
     "title": "GitHub Contribution Activity",
     "username": "devshehan6",
     "profileUrl": "https://github.com/devshehan6",
     "activityGraphUrl": "https://github-readme-activity-graph.vercel.app/graph?username=devshehan6&theme=tokyo-night&area=true&hide_border=true",
     "stats": [
-      { "label": "Public Repos", "value": "56" },
-      { "label": "Followers", "value": "21" },
-      { "label": "Focus", "value": "Web · IoT · Python" }
+      {
+        "label": "Public Repos",
+        "value": "56"
+      },
+      {
+        "label": "Followers",
+        "value": "21"
+      },
+      {
+        "label": "Focus",
+        "value": "Web · IoT · Python"
+      }
     ]
   },
   "softSkillsSection": {
@@ -654,18 +1112,38 @@
     "eyebrow": "// Work Ethic",
     "title": "Core Professional Traits",
     "items": [
-      { "label": "Teamwork", "icon": "users", "tone": "cyan" },
-      { "label": "Organization", "icon": "sliders-horizontal", "tone": "blue" },
-      { "label": "Leadership", "icon": "compass", "tone": "violet" },
-      { "label": "Problem Solving", "icon": "lightbulb", "tone": "amber" },
-      { "label": "Hard Working", "icon": "zap", "tone": "emerald" }
+      {
+        "label": "Teamwork",
+        "icon": "users",
+        "tone": "cyan"
+      },
+      {
+        "label": "Organization",
+        "icon": "sliders-horizontal",
+        "tone": "blue"
+      },
+      {
+        "label": "Leadership",
+        "icon": "compass",
+        "tone": "violet"
+      },
+      {
+        "label": "Problem Solving",
+        "icon": "lightbulb",
+        "tone": "amber"
+      },
+      {
+        "label": "Hard Working",
+        "icon": "zap",
+        "tone": "emerald"
+      }
     ]
   },
   "creativeSection": {
     "enabled": false,
     "eyebrow": "// Visual & Media",
     "title": "Creative Lab",
-    "subtitle": "Enable this section by setting creativeSection.enabled to true in data/portfolio.json after adding real images.",
+    "subtitle": "Selected photography, graphic design, UI concepts, and video production.",
     "categories": [
       {
         "id": "photography",
@@ -674,8 +1152,16 @@
         "tone": "pink",
         "summary": "Framing moments, lighting composition, and visual storytelling.",
         "items": [
-          { "type": "image", "url": "images/placeholder.png", "caption": "Portrait & Lighting Composition (Replace in portfolio.json)" },
-          { "type": "image", "url": "images/placeholder.png", "caption": "Landscape & Architectural Framing (Replace in portfolio.json)" }
+          {
+            "type": "image",
+            "url": "images/placeholder.png",
+            "caption": "Portrait & Lighting Composition"
+          },
+          {
+            "type": "image",
+            "url": "images/placeholder.png",
+            "caption": "Landscape & Architectural Framing"
+          }
         ]
       },
       {
@@ -685,8 +1171,16 @@
         "tone": "violet",
         "summary": "Photoshop compositions, brand banners, and visual layouts.",
         "items": [
-          { "type": "image", "url": "images/placeholder.png", "caption": "Photoshop Branding Mockups (Replace in portfolio.json)" },
-          { "type": "image", "url": "images/placeholder.png", "caption": "Digital Event Banner Arts (Replace in portfolio.json)" }
+          {
+            "type": "image",
+            "url": "images/placeholder.png",
+            "caption": "Photoshop Branding Mockups"
+          },
+          {
+            "type": "image",
+            "url": "images/placeholder.png",
+            "caption": "Digital Event Banner Arts"
+          }
         ]
       },
       {
@@ -696,7 +1190,11 @@
         "tone": "cyan",
         "summary": "Modern dark-theme interfaces and digital component layouts.",
         "items": [
-          { "type": "image", "url": "images/placeholder.png", "caption": "Web Software UI Dark Theme (Replace in portfolio.json)" }
+          {
+            "type": "image",
+            "url": "images/placeholder.png",
+            "caption": "Web Software UI Dark Theme"
+          }
         ]
       },
       {
@@ -706,7 +1204,11 @@
         "tone": "amber",
         "summary": "Premiere Pro timeline editing, cuts, and motion sequences.",
         "items": [
-          { "type": "image", "url": "images/placeholder.png", "caption": "Premiere Pro Project Preview (Add video URL or image)" }
+          {
+            "type": "image",
+            "url": "images/placeholder.png",
+            "caption": "Premiere Pro Project Preview"
+          }
         ]
       }
     ]
@@ -717,12 +1219,15 @@
     "title": "Let's Build Something Meaningful.",
     "subtitle": "Available for software engineering roles, embedded IoT projects, PCB prototypes, or creative technical collaborations.",
     "email": "shehan6rajapaksha@gmail.com",
-    "phones": ["+94 77 469 0541", "+94 76 119 6433"],
+    "phones": [
+      "+94 77 469 0541",
+      "+94 76 119 6433"
+    ],
     "location": "Kegalle, Sri Lanka",
     "referencesTitle": "Professional References",
     "referencesNote": "Detailed referee contacts and recommendations are available upon request (kept private for security).",
     "formEndpoint": "",
-    "formNote": "Tip: Add a Formspree or Web3Forms endpoint to contactSection.formEndpoint in data/portfolio.json for direct browser submission. Otherwise, this form safely opens your email app."
+    "formNote": "Send a message directly or open your default email client."
   },
   "cvVersions": [
     {
@@ -746,11 +1251,22 @@
     "name": "Shehan Rajapaksha",
     "tagline": "Building ideas through code, hardware, and creativity.",
     "links": [
-      { "label": "GitHub", "url": "https://github.com/devshehan6", "external": true },
-      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/shehan-rajapaksha-830145264/", "external": true },
-      { "label": "Email", "url": "mailto:shehan6rajapaksha@gmail.com", "external": false }
+      {
+        "label": "GitHub",
+        "url": "https://github.com/devshehan6",
+        "external": true
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/shehan-rajapaksha-830145264/",
+        "external": true
+      },
+      {
+        "label": "Email",
+        "url": "mailto:shehan6rajapaksha@gmail.com",
+        "external": false
+      }
     ],
-    "dataHint": "Powered by data/portfolio.json",
     "copyright": "© 2026 Shehan Rajapaksha. All rights reserved."
   }
 }

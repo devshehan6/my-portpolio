@@ -5,19 +5,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio | Loading...</title>
-  <meta name="description" content="Dynamic JSON-driven developer and hardware engineering portfolio." />
+  <meta name="description" content="Personal portfolio of Shehan Rajapaksha — Full Stack Developer, Embedded Systems & IoT Engineer, and Creative Technologist." />
   <meta name="keywords" content="" />
   <meta name="author" content="" />
   <meta name="theme-color" content="#060910" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:title" content="Portfolio" />
-  <meta property="og:description" content="Dynamic JSON-driven developer and hardware engineering portfolio." />
+  <meta property="og:description" content="Personal portfolio of Shehan Rajapaksha — Full Stack Developer, Embedded Systems & IoT Engineer, and Creative Technologist." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="" />
   <meta property="og:image" content="images/placeholder.png" />
 
-  <!-- Favicon (updated dynamically from data/portfolio.json) -->
+  <!-- Favicon -->
   <link id="site-favicon" rel="icon" href="images/profile/icon.jpg" type="image/jpeg" />
 
   <!-- Fonts -->
@@ -99,28 +99,24 @@
     </div>
   </dialog>
 
-  <!-- Main Content Mount (Populated Entirely from data/portfolio.json) -->
+  <!-- Main Content Mount -->
   <main id="main-content" class="main-shell">
     <section id="app-loading" class="loading-screen" aria-live="polite">
       <div class="loading-spinner" aria-hidden="true"></div>
-      <p class="mono-muted">Loading database from <code>data/portfolio.json</code>...</p>
+      <p class="mono-muted">Loading portfolio...</p>
     </section>
 
     <section id="app-error" class="container error-screen" hidden aria-live="assertive">
       <div class="surface-card error-card">
         <span class="eyebrow">// Data Load Error</span>
-        <h1>Could not load <code>data/portfolio.json</code></h1>
+        <h1>Could not load portfolio data</h1>
         <p id="error-message">
-          If you opened <code>index.html</code> directly with <code>file://</code>, browsers block local JSON fetches.
+          If you opened <code>index.html</code> directly with <code>file://</code>, browsers block local data fetches.
           Host it on GitHub Pages, or start a quick local server:
         </p>
         <pre class="code-box"><code>python -m http.server 8080</code></pre>
         <div class="error-actions">
           <button type="button" class="btn btn-primary" id="retry-fetch-btn">Retry Loading</button>
-          <label class="btn btn-outline file-label" for="manual-json-input">
-            Load JSON File Manually
-            <input type="file" id="manual-json-input" accept="application/json,.json" hidden />
-          </label>
         </div>
       </div>
     </section>
@@ -198,38 +194,24 @@
     </div>
   </dialog>
 
-  <!-- NATIVE MODAL 5: JSON DATABASE PREVIEW & EXPORT -->
-  <dialog id="db-modal" class="modal-dialog modal-lg" closedby="any" aria-labelledby="db-modal-title">
+  <!-- NATIVE MODAL 5: PERSONAL PROFILE DETAILS -->
+  <dialog id="profile-modal" class="modal-dialog modal-md" closedby="any" aria-labelledby="profile-modal-title">
     <div class="modal-panel">
-      <button type="button" class="icon-btn modal-close" data-close-dialog="db-modal" aria-label="Close JSON database viewer">
+      <button type="button" class="icon-btn modal-close" data-close-dialog="profile-modal" aria-label="Close personal profile">
         <i data-lucide="x"></i>
       </button>
       <div class="modal-header">
-        <span class="eyebrow">// Portfolio Database</span>
-        <h1 id="db-modal-title" class="modal-title">data/portfolio.json</h1>
-        <p class="modal-subtitle" id="db-modal-meta">Edit one JSON file to update the entire site automatically.</p>
+        <span id="profile-modal-eyebrow" class="eyebrow">// Personal Details</span>
+        <h1 id="profile-modal-title" class="modal-title">Personal Profile</h1>
+        <p id="profile-modal-subtitle" class="modal-subtitle"></p>
       </div>
-      <div class="db-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="db-download-btn">
-          <i data-lucide="download"></i>
-          <span>Download JSON</span>
-        </button>
-        <button type="button" class="btn btn-outline btn-sm" id="db-copy-btn">
-          <i data-lucide="copy"></i>
-          <span>Copy JSON</span>
-        </button>
-        <a href="data/portfolio.schema.json" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
-          <i data-lucide="file-code"></i>
-          <span>View Schema</span>
-        </a>
-      </div>
-      <pre class="code-box db-code-preview"><code id="db-json-preview"></code></pre>
+      <div id="profile-modal-list" class="profile-modal-grid"></div>
     </div>
   </dialog>
 
   <noscript>
     <div class="noscript-banner">
-      This portfolio renders dynamically from <code>data/portfolio.json</code>. Please enable JavaScript in your browser.
+      This portfolio requires JavaScript to render. Please enable JavaScript in your browser.
     </div>
   </noscript>
 </body>
